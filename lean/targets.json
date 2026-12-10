@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051228-F57D-araoka-2026-yang-baxter-automaton-period",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(F\\) be a finite field of characteristic two, with \\(q=|F|\\). Let \\(f:F\\to F\\) be a bijection satisfying\n$$\nf(x)+f(x+f(y))=f(x+f(y+f(x)))\\qquad(x,y\\in F).\n$$\nDefine \\(R(x,y)=(y+f(x+y),\\,x-f(x+y))\\). For \\(N\\ge 1\\), take a state \\((x_1,\\ldots,x_N,b)\\in F^N\\times F\\), where \\(b\\) is the boundary value. Set \\(y_0=b\\) and compute\n$$\n(x_i',y_i)=R(x_i,y_{i-1})\\qquad (i=1,\\ldots,N).\n$$\nThe helical update is \\(T(x_1,\\ldots,x_N,b)=(x_1',\\ldots,x_N',y_N)\\). Must \\(T^q=\\mathrm{id}\\) for every such \\(F\\), \\(f\\), and \\(N\\)? Equivalently, must the least positive period of every state divide \\(q\\)?",
+          "title": "Araoka–Tokihiro Conjecture 9 on Periods of Yang–Baxter Cellular Automata",
+          "value": "The conjecture bounds the periods of helical Yang–Baxter cellular automata uniformly in the row length and initial state, using only the order of the field."
+        },
+        "zh": {
+          "statement": "设 \\(F\\) 是特征为二的有限域，记 \\(q=|F|\\)。设 \\(f:F\\to F\\) 为双射，且满足\n$$\nf(x)+f(x+f(y))=f(x+f(y+f(x)))\\qquad(x,y\\in F).\n$$\n定义 \\(R(x,y)=(y+f(x+y),\\,x-f(x+y))\\)。对 \\(N\\ge 1\\)，取状态 \\((x_1,\\ldots,x_N,b)\\in F^N\\times F\\)，其中 \\(b\\) 为边界值。令 \\(y_0=b\\)，逐个元胞计算\n$$\n(x_i',y_i)=R(x_i,y_{i-1})\\qquad(i=1,\\ldots,N).\n$$\n螺旋边界下的一步更新为 \\(T(x_1,\\ldots,x_N,b)=(x_1',\\ldots,x_N',y_N)\\)。对所有满足上述条件的 \\(F\\)、\\(f\\) 和 \\(N\\)，是否都有 \\(T^q=\\mathrm{id}\\)？等价地，每个状态的最小正周期是否都整除 \\(q\\)？",
+          "title": "杨–巴克斯特元胞自动机的周期（Araoka–Tokihiro 猜想 9）",
+          "value": "该猜想只用域的阶就能约束螺旋边界下杨–巴克斯特元胞自动机的周期，且适用于任意行长和初始状态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aoi Araoka",
+          "Tetsuji Tokihiro"
+        ],
+        "locator": "arXiv:2602.17148v1, §3.2, Conjecture 9, PDF p. 13. The R-map and its functional equation are (10) and (12) on p. 5. The helical update is defined in §3.1 on p. 10.",
+        "path": "README.md",
+        "prior_credit": "Araoka and Tokihiro pose Conjecture 9 and give proofs for fields of order 4 and 8 in §3.2. The TrureTuring contributors prove the general conjecture in Lean at the cited revision.",
+        "revision": "6896b9bb0cd42585a83a5f416730ec3ba8a351c3",
+        "sha256": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5"
+      },
+      "state": "preparing",
+      "target_digest": "bcf339ea204e7aeda96715c1d35effcb26f219756fba8e598fb0723e3b428c10"
+    }
+  }
 }
