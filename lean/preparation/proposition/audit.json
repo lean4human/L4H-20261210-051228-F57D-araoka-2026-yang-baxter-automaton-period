@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fields of order two are within the quantifier. The field axioms exclude a trivial field and no lower bound of four is imposed.",
+      "clause": "field-and-bijection",
+      "conclusion": "Every map satisfying both premises is subject to the same return assertion for every row length over that field.",
+      "definitions": "Field, Fintype and CharP supply the field operations, the finite carrier of cardinality q and characteristic two. The arrow F → F gives the stated map domain and codomain.",
+      "dependencies": "The formal field and cardinality are supplied by Mathlib typeclasses. The premise does not take enumeration or normalization as input.",
+      "hypotheses": "The separate premise f.Bijective gives exactly the bijectivity condition from section 2.3. The reduced equation is a second premise.",
+      "nonvacuity": "The identity map is bijective and satisfies equation (12) over any characteristic-two field because each double sum of the same element vanishes.",
+      "quantifiers": "The proposition quantifies universally over finite fields of characteristic two and then over maps from each such field to itself.",
+      "scope_and_credit": "Araoka and Tokihiro restrict Conjecture 9 to the automata built in the preceding sections. The proofs at orders four and eight cover special orders of that same setup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantified equation also covers x = 0, y = 0 and x = y. The target has no extra premise about the value f(0).",
+      "clause": "reduced-yang-baxter-equation",
+      "conclusion": "Under that premise and bijectivity the target asserts a q-step return of the helical update. Equation (12) is assumed rather than an outcome to prove.",
+      "definitions": "The left side is f(x) plus f at x plus f(y). The right side applies f to x plus f at y plus f(x), with the nesting preserved.",
+      "dependencies": "The equation uses only the field addition and the same f that defines R. Its role is justified by Proposition 1 on the frozen paper coordinate.",
+      "hypotheses": "The target assumes equation (12) in characteristic two independently of bijectivity. The paper identifies it as the reduction of the Yang–Baxter condition for this R.",
+      "nonvacuity": "For the identity map both sides reduce to y in characteristic two. The equation is compatible with the required bijection.",
+      "quantifiers": "The two variables are universally quantified over the selected field, including all choices with zero or with equal inputs.",
+      "scope_and_credit": "Equation (12) is the authors’ criterion for their set-theoretic R-map in characteristic two. The Lean target retains that exact specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The map is total at zero and equal inputs. The subtraction in the second coordinate is the paper’s formula and agrees with addition in characteristic two.",
+      "clause": "local-map",
+      "conclusion": "The two components supply a new cell value and an outgoing carrier, respectively, which the helical update uses in the stated order.",
+      "definitions": "The first output is y plus f of x plus y. The second output is x minus the same f value. The order of both outputs agrees with equation (10).",
+      "dependencies": "The local definition uses field addition and subtraction and f. Carry and step use its second and first projections at the corresponding locations.",
+      "hypotheses": "Lean defines the formula on an additive commutative group. The target specializes it to the field chosen under the characteristic and map premises.",
+      "nonvacuity": "The formula defines an output for every pair, including the all-zero input for the identity choice of f, without a denominator or a missing case.",
+      "quantifiers": "The local map is defined for each ordered input pair from the field. The same chosen f is used for all inputs and all cells.",
+      "scope_and_credit": "The formula is Araoka and Tokihiro’s equation (10). The target does not substitute a more general R-matrix or introduce spectral parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A row of length one uses b as its only incoming carrier. The branch at indices at or beyond N preserves the carrier and is never used to scan a real cell.",
+      "clause": "row-and-carry",
+      "conclusion": "The scan creates the auxiliary chain from y_0 through y_N. The first projection used by step creates each new cell value from the matching local call.",
+      "definitions": "Lean index i denotes paper cell i+1. The carry at i equals the input y_i at that cell and the recursion makes the next carry the second output of R.",
+      "dependencies": "The carry recursion uses the second projection of the fixed local R-map. The first projection in step uses precisely the incoming value from the same recursion.",
+      "hypotheses": "The scan takes the old row and an arbitrary initial boundary as inputs. It imposes no constraint on the initial row or on b.",
+      "nonvacuity": "Every positive row length has inputs, for instance the all-zero row with boundary zero, and the recursion performs a local update for each of its cells.",
+      "quantifiers": "The domain contains every row and every initial boundary value. All paper indices from one through N participate in order.",
+      "scope_and_credit": "Section 3.1 describes the scan and Definition 2 restates it with y_1 as the initial boundary. The different index origins represent the same process.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-cell scan feeds its sole outgoing value back to the next step. The empty scan has carry at zero equal to the input boundary.",
+      "clause": "helical-feedback",
+      "conclusion": "The next step uses y_N as the newly updated boundary value, so equality after iteration covers the cells together with the boundary.",
+      "definitions": "The first component is the function of cell indices giving the new row. The second component is carry at N, which is the outgoing carrier from the last cell.",
+      "dependencies": "This update depends on the local map and the successive carries. It uses no choice of an external boundary sequence.",
+      "hypotheses": "The same f is used at every cell and every iteration. The passing of the final carrier to the next step implements the helical boundary rule.",
+      "nonvacuity": "The update exists for every value of b and can be iterated because each step returns to the same row-and-boundary type.",
+      "quantifiers": "The update is an endofunction on all pairs of a row and an initial boundary at the chosen row length.",
+      "scope_and_credit": "This is the helical rule of section 3.1. Definition 2 and the return computation in Proposition 19 supply evidence about the boundary coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The period may be one or another proper divisor. The formal equality permits length zero as the identity case and includes the paper’s positive lengths.",
+      "clause": "period-divides-order",
+      "conclusion": "A q-step return implies a positive least return p. Dividing q by p gives a remainder that is also a return, so it is zero. Conversely, p dividing q for each state gives the stated function equality.",
+      "definitions": "The iterate notation is function iteration. Fintype.card F is the positive field order q and id is identity on the pair of the row and boundary.",
+      "dependencies": "The equivalence uses elementary iteration and minimality of the first positive return. It requires no separate assumption of a uniform least period.",
+      "hypotheses": "The conclusion is under bijectivity and equation (12), and uses the same step and finite field as the premises.",
+      "nonvacuity": "The exponent is positive because a field has elements. There are explicit admissible field and map choices, and the state space contains a zero row with boundary zero.",
+      "quantifiers": "For each field and qualifying map, the assertion is universal in the row length. Function equality then applies to every row with every initial boundary.",
+      "scope_and_credit": "The numbered conjecture states divisibility. The broader prose on PDF pp. 3 and 22 uses looser equality language, while the authors’ examples and numbered conjecture allow proper divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This is precisely the extra row-length case admitted by Lean. On every positive length the recursion has the scan described in the paper.",
+      "clause": "empty-row",
+      "conclusion": "The update preserves the unique empty row and returns the incoming boundary. Any iterate is identity on the empty-row state type.",
+      "definitions": "At length zero Fin 0 is empty, so all row functions agree, and carry at zero returns b by its base case.",
+      "dependencies": "The empty-row argument uses the carry base case, the second output of step, and the emptiness of Fin 0 for the row component.",
+      "hypotheses": "The same field and map premises remain in the formal target. The empty-row update is already identity independently of the map.",
+      "nonvacuity": "An empty-row state still has a boundary, so such states exist. The extra case is true by the definitions and does not restrict any positive case.",
+      "quantifiers": "The target includes zero through the natural-number row-length quantifier. The paper’s scan starts from the first cell of a positive-length row.",
+      "scope_and_credit": "The frozen README explicitly identifies length zero as a formal boundary convention. The substantive positive-length conjecture is attributed to Araoka and Tokihiro.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "39fe114652b7751a106d3ac0c8e43b8eb2bf0fbac69f2d1d6230e503f9544bac",
+  "repository": "lean4human/L4H-20261210-051228-F57D-araoka-2026-yang-baxter-automaton-period",
+  "reviewer_operation": "site-review-fZgQu5jnOvwUZ0Mqv9L9qhZZJaGGUd7Ft1BiMMICbgI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven frozen README excerpts cover the characteristic-two finite field and map hypotheses, the exact universally quantified equation (12), the ordered outputs of equation (10), the initial boundary and left-to-right scan, the helical feedback, the divisibility assertion in Conjecture 9, and the expressly stated empty-row convention. The paper’s §3.1 and Definition 2 make the initial boundary part of the evolution, and Proposition 19 checks its return. The Lean function identity therefore records the same q-step return on the full state, including every initial condition. The only added length is zero, where the update is the identity by the definitions. The authors’ proofs for orders four and eight and the later cited general formal proof have separate attribution. The general-field and geometric extensions in §4 are separate research directions.",
+  "source_digest": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5",
+  "target_id": "proposition"
+}
