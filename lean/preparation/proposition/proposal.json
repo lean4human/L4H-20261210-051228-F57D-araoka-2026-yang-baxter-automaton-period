@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(F\\) be a finite field of characteristic two, with \\(q=|F|\\). Let \\(f:F\\to F\\) be a bijection satisfying",
+      "id": "field-and-bijection",
+      "lean_fragment": "∀ (F : Type) [Field F] [Fintype F] [CharP F 2] (f : F → F), f.Bijective →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf(x)+f(x+f(y))=f(x+f(y+f(x)))\\qquad(x,y\\in F).\n$$",
+      "id": "reduced-yang-baxter-equation",
+      "lean_fragment": "(∀ x y, f x + f (x + f y) = f (x + f (y + f x))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define \\(R(x,y)=(y+f(x+y),\\,x-f(x+y))\\).",
+      "id": "local-map",
+      "lean_fragment": "(y + f (x + y), x - f (x + y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(N\\ge 1\\), take a state \\((x_1,\\ldots,x_N,b)\\in F^N\\times F\\), where \\(b\\) is the boundary value. Set \\(y_0=b\\) and compute\n$$\n(x_i',y_i)=R(x_i,y_{i-1})\\qquad (i=1,\\ldots,N).\n$$",
+      "id": "row-and-carry",
+      "lean_fragment": "def AraokaTokihiroPeriod.carry {V : Type*} [AddCommGroup V]\n    (f : V → V) {N : ℕ} (x : Fin N → V) (b : V) : ℕ → V\n  | 0 => b\n  | i + 1 => if h : i < N then (AraokaTokihiroPeriod.rmat f (x ⟨i, h⟩)\n      (AraokaTokihiroPeriod.carry f x b i)).2 else AraokaTokihiroPeriod.carry f x b i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The helical update is \\(T(x_1,\\ldots,x_N,b)=(x_1',\\ldots,x_N',y_N)\\).",
+      "id": "helical-feedback",
+      "lean_fragment": "def AraokaTokihiroPeriod.step {V : Type*} [AddCommGroup V]\n    (f : V → V) {N : ℕ} (s : (Fin N → V) × V) : (Fin N → V) × V :=\n  (fun i => (AraokaTokihiroPeriod.rmat f (s.1 i)\n    (AraokaTokihiroPeriod.carry f s.1 s.2 i)).1, AraokaTokihiroPeriod.carry f s.1 s.2 N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must \\(T^q=\\mathrm{id}\\) for every such \\(F\\), \\(f\\), and \\(N\\)? Equivalently, must the least positive period of every state divide \\(q\\)?",
+      "id": "period-divides-order",
+      "lean_fragment": "∀ N : ℕ, (AraokaTokihiroPeriod.step f (N := N))^[Fintype.card F] = id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target also allows the empty row \\(N=0\\), for which the update is the identity.",
+      "id": "empty-row",
+      "lean_fragment": "  | 0 => b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6896b9bb0cd42585a83a5f416730ec3ba8a351c3",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the local map, the carry and the helical update on the full state. It encodes the numbered conjecture as a function-iteration identity and includes the empty row, where identity follows directly from the update definitions.",
+      "credit": "Aoi Araoka and Tetsuji Tokihiro proposed Conjecture 9 in arXiv:2602.17148v1, PDF p. 13. Section 3.2 gives the case proofs for field orders four and eight. The pinned TrureTuring result addresses the general Lean target.",
+      "motivation": "The period bound for the helical Yang–Baxter cellular automaton would depend only on the order of the finite field, uniformly in the row length and initial state.",
+      "statement": "Let \\(F\\) be a finite field of characteristic two, with \\(q=|F|\\). Let \\(f:F\\to F\\) be a bijection satisfying\n$$\nf(x)+f(x+f(y))=f(x+f(y+f(x)))\\qquad(x,y\\in F).\n$$\nDefine \\(R(x,y)=(y+f(x+y),\\,x-f(x+y))\\). For \\(N\\ge 1\\), take a state \\((x_1,\\ldots,x_N,b)\\in F^N\\times F\\), where \\(b\\) is the boundary value. Set \\(y_0=b\\) and compute\n$$\n(x_i',y_i)=R(x_i,y_{i-1})\\qquad (i=1,\\ldots,N).\n$$\nThe helical update is \\(T(x_1,\\ldots,x_N,b)=(x_1',\\ldots,x_N',y_N)\\). Must \\(T^q=\\mathrm{id}\\) for every such \\(F\\), \\(f\\), and \\(N\\)? Equivalently, must the least positive period of every state divide \\(q\\)?",
+      "title": "Araoka–Tokihiro Conjecture 9 on Periods of Yang–Baxter Cellular Automata"
+    },
+    "zh": {
+      "contribution": "形式化定义依次给出局部映射、辅助值递推和完整状态的一步更新，再用函数迭代等式表述编号猜想。空行由同一定义给出恒等更新。",
+      "credit": "Aoi Araoka 与 Tetsuji Tokihiro 在 arXiv:2602.17148v1 第 13 页提出猜想 9，第 3.2 节给出域阶为 4 和 8 的分情形证明。一般 Lean 目标对应所引固定版本的 TrureTuring 声明。",
+      "motivation": "螺旋边界下的杨–巴克斯特元胞自动机若满足此猜想，只需知道有限域的阶就能约束周期，且界对行长、初始行和初始边界值一致。",
+      "statement": "设 \\(F\\) 是特征为二的有限域，记 \\(q=|F|\\)。设 \\(f:F\\to F\\) 为双射，且满足\n$$\nf(x)+f(x+f(y))=f(x+f(y+f(x)))\\qquad(x,y\\in F).\n$$\n定义 \\(R(x,y)=(y+f(x+y),\\,x-f(x+y))\\)。对 \\(N\\ge 1\\)，取状态 \\((x_1,\\ldots,x_N,b)\\in F^N\\times F\\)，其中 \\(b\\) 为边界值。令 \\(y_0=b\\)，逐个元胞计算\n$$\n(x_i',y_i)=R(x_i,y_{i-1})\\qquad(i=1,\\ldots,N).\n$$\n螺旋边界下的一步更新为 \\(T(x_1,\\ldots,x_N,b)=(x_1',\\ldots,x_N',y_N)\\)。对所有满足上述条件的 \\(F\\)、\\(f\\) 和 \\(N\\)，是否都有 \\(T^q=\\mathrm{id}\\)？等价地，每个状态的最小正周期是否都整除 \\(q\\)？",
+      "title": "杨–巴克斯特元胞自动机的周期（Araoka–Tokihiro 猜想 9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051228-F57D-araoka-2026-yang-baxter-automaton-period",
+  "review_scope": {
+    "boundary_cases": "N=1 is a genuine helical scan with one cell. At N=0 the row function is unique and carry f x b 0 is b. The period may be a proper divisor of q, including 1.",
+    "correspondence": {
+      "conclusion": "Every state is fixed by iterating the helical update q times for q equal to the field cardinality. Equivalently each least positive state period divides q.",
+      "correspondence": "Lean uses zero-based cell indices in Fin N and Nat-indexed carries. Lean cell i is paper cell i+1, with incoming carry y_i. The state product includes the boundary value used in every step.",
+      "definitions": "Equation (10) gives the ordered outputs of rmat. The recurrence carry starts at b and uses each second output, while step uses the first outputs for the cells and the final carry for the next boundary.",
+      "hypotheses": "The theorem quantifies over a finite field of characteristic two and assumes both f.Bijective and equation (12) for all pairs of field elements. It does not assume f(0)=0.",
+      "reviewer": "site-review-fZgQu5jnOvwUZ0Mqv9L9qhZZJaGGUd7Ft1BiMMICbgI",
+      "scope": "The conjecture covers general characteristic-two finite fields and the stated family of maps and helical boundary updates. The empty row is an explicit trivial extension. The proofs for q=4 and q=8 in §3.2 give partial coverage of the general conjecture.",
+      "source_statement": "The frozen Original statement formalizes §3.2, Conjecture 9, PDF p. 13 of arXiv:2602.17148v1, with definitions from pp. 5, 9–10 and 15."
+    },
+    "dependencies": "The frozen target imports Mathlib, uses the local definitions rmat, carry and step, and is independent of the optional solution. The solution separately cites the pinned TrureTuring theorem.",
+    "domains": "The field carrier is a Type with Field, Fintype and CharP F 2. Both arguments of the functional equation lie in that field. The update acts on all pairs in (Fin N → F) × F.",
+    "nonvacuity": "Any finite field of characteristic two admits the identity map as a qualifying bijection, and every state type contains the zero row together with zero boundary. A finite field has positive cardinality.",
+    "preparer": "site-publication-6896b9bb0cd42585a83a5f416730ec3ba8a351c3",
+    "reviewer": "site-review-fZgQu5jnOvwUZ0Mqv9L9qhZZJaGGUd7Ft1BiMMICbgI",
+    "source_sha256": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5",
+    "target_digest": "bcf339ea204e7aeda96715c1d35effcb26f219756fba8e598fb0723e3b428c10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aoi Araoka",
+      "Tetsuji Tokihiro"
+    ],
+    "locator": "arXiv:2602.17148v1, §3.2, Conjecture 9, PDF p. 13. The R-map and its functional equation are (10) and (12) on p. 5. The helical update is defined in §3.1 on p. 10.",
+    "path": "README.md",
+    "prior_credit": "Araoka and Tokihiro pose Conjecture 9 and give proofs for fields of order 4 and 8 in §3.2. The TrureTuring contributors prove the general conjecture in Lean at the cited revision.",
+    "revision": "6896b9bb0cd42585a83a5f416730ec3ba8a351c3",
+    "sha256": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5"
+  },
+  "source_digest": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5",
+  "sources": {
+    "README.md": {
+      "sha256": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The local map in equation (10) of Araoka and Tokihiro. -/\ndef AraokaTokihiroPeriod.rmat {V : Type*} [AddCommGroup V]\n    (f : V → V) (x y : V) : V × V :=\n  (y + f (x + y), x - f (x + y))\n\n/-- The auxiliary value entering a cell, starting at the initial boundary. -/\ndef AraokaTokihiroPeriod.carry {V : Type*} [AddCommGroup V]\n    (f : V → V) {N : ℕ} (x : Fin N → V) (b : V) : ℕ → V\n  | 0 => b\n  | i + 1 => if h : i < N then (AraokaTokihiroPeriod.rmat f (x ⟨i, h⟩)\n      (AraokaTokihiroPeriod.carry f x b i)).2 else AraokaTokihiroPeriod.carry f x b i\n\n/-- One helical update of the cell values and boundary value. -/\ndef AraokaTokihiroPeriod.step {V : Type*} [AddCommGroup V]\n    (f : V → V) {N : ℕ} (s : (Fin N → V) × V) : (Fin N → V) × V :=\n  (fun i => (AraokaTokihiroPeriod.rmat f (s.1 i)\n    (AraokaTokihiroPeriod.carry f s.1 s.2 i)).1, AraokaTokihiroPeriod.carry f s.1 s.2 N)\n\n/-- Araoka and Tokihiro, Conjecture 9 in arXiv:2602.17148v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Fintype F] [CharP F 2] (f : F → F), f.Bijective →\n    (∀ x y, f x + f (x + f y) = f (x + f (y + f x))) →\n    ∀ N : ℕ, (AraokaTokihiroPeriod.step f (N := N))^[Fintype.card F] = id\n",
+    "state": "preparing",
+    "target_digest": "bcf339ea204e7aeda96715c1d35effcb26f219756fba8e598fb0723e3b428c10"
+  },
+  "target_id": "proposition"
+}

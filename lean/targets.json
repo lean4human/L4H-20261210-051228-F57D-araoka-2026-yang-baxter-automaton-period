@@ -24,6 +24,30 @@
           "value": "该猜想只用域的阶就能约束螺旋边界下杨–巴克斯特元胞自动机的周期，且适用于任意行长和初始状态。"
         }
       },
+      "review": {
+        "boundary_cases": "N=1 is a genuine helical scan with one cell. At N=0 the row function is unique and carry f x b 0 is b. The period may be a proper divisor of q, including 1.",
+        "correspondence": {
+          "conclusion": "Every state is fixed by iterating the helical update q times for q equal to the field cardinality. Equivalently each least positive state period divides q.",
+          "correspondence": "Lean uses zero-based cell indices in Fin N and Nat-indexed carries. Lean cell i is paper cell i+1, with incoming carry y_i. The state product includes the boundary value used in every step.",
+          "definitions": "Equation (10) gives the ordered outputs of rmat. The recurrence carry starts at b and uses each second output, while step uses the first outputs for the cells and the final carry for the next boundary.",
+          "hypotheses": "The theorem quantifies over a finite field of characteristic two and assumes both f.Bijective and equation (12) for all pairs of field elements. It does not assume f(0)=0.",
+          "reviewer": "site-review-fZgQu5jnOvwUZ0Mqv9L9qhZZJaGGUd7Ft1BiMMICbgI",
+          "scope": "The conjecture covers general characteristic-two finite fields and the stated family of maps and helical boundary updates. The empty row is an explicit trivial extension. The proofs for q=4 and q=8 in §3.2 give partial coverage of the general conjecture.",
+          "source_statement": "The frozen Original statement formalizes §3.2, Conjecture 9, PDF p. 13 of arXiv:2602.17148v1, with definitions from pp. 5, 9–10 and 15."
+        },
+        "dependencies": "The frozen target imports Mathlib, uses the local definitions rmat, carry and step, and is independent of the optional solution. The solution separately cites the pinned TrureTuring theorem.",
+        "domains": "The field carrier is a Type with Field, Fintype and CharP F 2. Both arguments of the functional equation lie in that field. The update acts on all pairs in (Fin N → F) × F.",
+        "evidence": {
+          "audit_sha256": "3ad1afc93abdd4a6659a9fbc757cb8d36d65af70cd8ad1f0d8b2c6869effc0ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "39fe114652b7751a106d3ac0c8e43b8eb2bf0fbac69f2d1d6230e503f9544bac"
+        },
+        "nonvacuity": "Any finite field of characteristic two admits the identity map as a qualifying bijection, and every state type contains the zero row together with zero boundary. A finite field has positive cardinality.",
+        "preparer": "site-publication-6896b9bb0cd42585a83a5f416730ec3ba8a351c3",
+        "reviewer": "site-review-fZgQu5jnOvwUZ0Mqv9L9qhZZJaGGUd7Ft1BiMMICbgI",
+        "source_sha256": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5",
+        "target_digest": "bcf339ea204e7aeda96715c1d35effcb26f219756fba8e598fb0723e3b428c10"
+      },
       "source": {
         "authors": [
           "Aoi Araoka",
@@ -35,7 +59,7 @@
         "revision": "6896b9bb0cd42585a83a5f416730ec3ba8a351c3",
         "sha256": "f5e6d86c7ad4fb0b6783063a2ed4a7fe1cad3429d3bb5c76fa0ccf1420d5a1d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcf339ea204e7aeda96715c1d35effcb26f219756fba8e598fb0723e3b428c10"
     }
   }
